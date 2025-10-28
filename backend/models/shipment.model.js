@@ -20,6 +20,10 @@ Shipment.init({
     shipped_date: {
         type: DataTypes.DATE,
         defaultValue: DataTypes.NOW
+    },
+    shipped_by_user_id: {
+        type: DataTypes.INTEGER,
+        allowNull: false
     }
 }, {
     sequelize,
