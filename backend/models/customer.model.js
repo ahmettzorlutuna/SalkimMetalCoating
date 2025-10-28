@@ -17,6 +17,10 @@ Customer.init({
     contact_info: {
         type: DataTypes.TEXT,
         allowNull: true,
+    },
+    created_by_user_id: {
+        type: DataTypes.INTEGER,
+        allowNull: false,
     }
 }, {
     sequelize,
