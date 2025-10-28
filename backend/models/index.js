@@ -4,6 +4,17 @@ const Job = require('./job.model.js');
 const Customer = require('./customer.model.js');
 const ProductType = require('./productType.model.js');
 const Shipment = require('./shipment.model.js');
+const User = require('./user.model.js');
+
+User.hasMany(Job, { foreignKey: 'created_by_user_id' });
+User.hasMany(ProductType, { foreignKey: 'created_by_user_id' });
+User.hasMany(Customer, { foreignKey: 'created_by_user_id' });
+User.hasMany(Shipment, { foreignKey: 'shipped_by_user_id' });
+
+Customer.belongsTo(User, { as: 'creator', foreignKey: 'created_by_user_id' });
+ProductType.belongsTo(User, { as: 'creator', foreignKey: 'created_by_user_id' });
+Job.belongsTo(User, { as: 'creator', foreignKey: 'created_by_user_id' });
+Shipment.belongsTo(User, { as: 'shipper', foreignKey: 'shipped_by_user_id' });
 
 Customer.hasMany(Job, { foreignKey: 'customer_id' });
 Job.belongsTo(Customer, { foreignKey: 'customer_id' });
@@ -19,7 +30,8 @@ const db = {
     Job,
     Customer,
     ProductType,
-    Shipment
+    Shipment,
+    User
 };
 
 module.exports = db;
