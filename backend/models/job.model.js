@@ -22,7 +22,11 @@ Job.init({
         type: DataTypes.INTEGER,
         allowNull: false,
     },
-    quantity_recieved: {
+    created_by_user_id: {
+        type: DataTypes.INTEGER,
+        allowNull: false,
+    },
+    quantity_received: {
         type: DataTypes.INTEGER,
         allowNull: false,
     },
