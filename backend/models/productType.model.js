@@ -14,7 +14,7 @@ ProductType.init({
         allowNull: false,
         unique: true,
     },
-    descrpiption: {
+    description: {
         type: DataTypes.TEXT,
         allowNull: true,
     },
