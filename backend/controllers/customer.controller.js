@@ -1,4 +1,5 @@
-const { Customer } = require('../models');
+const db = require('../models');
+const Customer = db.Customer;
 
 exports.createCustomer = async (req, res) => {
     try {
@@ -9,7 +10,9 @@ exports.createCustomer = async (req, res) => {
             });
         }
         const newCustomer = await Customer.create({ 
-            name, contact_info
+            name: name,
+            contact_info: contact_info,
+            created_by_user_id: req.userId
         });
         res.status(201).json(newCustomer);
     }catch (error) {
@@ -19,3 +22,15 @@ exports.createCustomer = async (req, res) => {
         });
     }
 }
+
+exports.getAllCustomers = async (req, res) => {
+    try {
+        const customers =   await Customer.findAll();
+        res.status(200).json(customers);
+    } catch (error) {
+        res.status(500).json({
+            message: 'An error occurred while listing customers',
+            error: error.message
+        });
+    }
+};
