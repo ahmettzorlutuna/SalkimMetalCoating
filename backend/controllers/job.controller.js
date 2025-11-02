@@ -3,18 +3,19 @@ const Job = db.Job;
 
 exports.createJob = async (req, res) => {
     try {
-        const { customer_id, product_type_id, quantity_received, location } = req.body;
+        const { customer_id, product_type_id, color_id, quantity_received, location } = req.body;
 
         const created_by_user_id = req.userId;
 
-        if(!customer_id || !product_type_id || !quantity_received || !location){
-            return res.status(400).json({ message: "Tüm alanlar zorunludur: Müşteri, Ürün Tipi, Adet, Konum"});
+        if(!customer_id || !product_type_id || !color_id || !quantity_received || !location){
+            return res.status(400).json({ message: "Tüm alanlar zorunludur: Müşteri, Ürün Tipi, Renk, Adet, Konum"});
         }
         const job_barcode = `JOB-${Date.now()}`;
         const newJob = await Job.create({
             job_barcode: job_barcode,
             customer_id: customer_id,
             product_type_id: product_type_id,
+            color_id: color_id,
             quantity_received: quantity_received,
             location: location,
             created_by_user_id: created_by_user_id
@@ -34,6 +35,7 @@ exports.getAllJobs = async (req, res) => {
             include: [
                 { model : db.Customer},
                 { model : db.ProductType},
+                { model : db.Color},
                 {
                     model: db.User,
                     as: 'creator',

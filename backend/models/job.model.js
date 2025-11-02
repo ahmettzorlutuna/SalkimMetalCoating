@@ -22,6 +22,10 @@ Job.init({
         type: DataTypes.INTEGER,
         allowNull: false,
     },
+    color_id: {
+        type: DataTypes.INTEGER,
+        allowNull: false,
+    },
     created_by_user_id: {
         type: DataTypes.INTEGER,
         allowNull: false,
