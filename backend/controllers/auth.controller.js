@@ -46,7 +46,7 @@ exports.login = async (req,res) => {
         const isPasswordValid = await bycrypt.compare(password, user.password_hash);
 
         if(!isPasswordValid){
-            return res.status(401).json({ message: "Gecersiz sifre."});
+            return res.status(401).json({ message: "Girdiğiniz şifre geçersiz."});
         }
 
         const token = jwt.sign(
