@@ -1,9 +1,11 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { AuthContext } from './AuthContext.js'; 
 
 export function AuthProvider({ children }) {
   const [token, setToken] = useState(localStorage.getItem('token') || null);
   const [user, setUser] = useState(JSON.parse(localStorage.getItem('user')) || null);
+  const navigate = useNavigate();
 
   const login = (data) => {
     localStorage.setItem('token', data.token);
@@ -17,6 +19,7 @@ export function AuthProvider({ children }) {
     localStorage.removeItem('user');
     setToken(null);
     setUser(null);
+    navigate('/login');
   };
 
   const value = {
