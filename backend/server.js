@@ -9,6 +9,7 @@ const productTypeRoutes = require('./routes/productType.routes.js');
 const jobRoutes = require('./routes/job.routes.js');
 const shipmentRoutes = require('./routes/shipment.routes.js');
 const colorRoutes = require('./routes/color.routes.js');
+const dashboardRoutes = require('./routes/dashboard.routes.js');
 
 const app = express();
 const port = process.env.API_PORT || 3000;
@@ -26,6 +27,7 @@ app.use('/api/product-types', productTypeRoutes);
 app.use('/api/jobs', jobRoutes);
 app.use('/api/shipments', shipmentRoutes);
 app.use('/api/colors', colorRoutes);
+app.use('/api/dashboard', dashboardRoutes);
 
 app.listen(port, async () => {
   console.log(`Server started in http://localhost:${port}`);
