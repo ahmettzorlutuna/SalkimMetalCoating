@@ -1,0 +1,63 @@
+/* src/index.css */
+
+/* 'body' ve 'root'un tüm ekranı kaplamasını sağla */
+body, html, #root {
+  height: 100%;
+  margin: 0;
+  background-color: #f8f9fa; /* Hafif gri arka plan */
+}
+
+/* Ana 'Layout' Konteynerimiz */
+.app-layout {
+  display: flex; /* YAN YANA KOY (Sihirli Kısım) */
+  height: 100vh; /* Ekranın tüm yüksekliği kadar */
+}
+
+/* 1. SÜTUN: Sidebar'ımız */
+.sidebar {
+  width: 280px; /* Sabit genişlik */
+  background-color: #343a40; /* Koyu renk (Bootstrap 'dark' rengi) */
+  padding: 20px;
+  color: white; /* Yazı rengi */
+  height: 100%; /* Tam yükseklik */
+  overflow-y: auto; /* Gerekirse kaydırma çubuğu çıksın */
+}
+
+/* 2. SÜTUN: Asıl Sayfa İçeriği */
+.content {
+  flex-grow: 1; /* Kalan tüm genişliği kapla */
+  padding: 30px;
+  height: 100%;
+  overflow-y: auto; /* Sadece bu alan (içerik) kaysın */
+}
+
+/* Sidebar içindeki linkler için (react-bootstrap Nav.Link'leri) */
+.sidebar .nav-link {
+  color: rgba(255, 255, 255, 0.75); /* Soluk beyaz */
+  font-size: 1.1rem;
+  padding: 10px 15px;
+  border-radius: 5px;
+  margin-bottom: 5px;
+}
+
+.sidebar .nav-link:hover {
+  color: white;
+  background-color: #495057; /* Üzerine gelince hafif koyu */
+}
+
+/* Aktif olan (seçili) link */
+.sidebar .nav-link.active {
+  color: white;
+  background-color: #0d6efd; /* Bootstrap 'primary' (mavi) renk */
+  font-weight: bold;
+}
+
+/* Sidebar'daki grup başlıkları (örn: "İş Yönetimi") */
+.sidebar-heading {
+  font-size: 0.9rem;
+  color: #adb5bd; /* Gri */
+  text-transform: uppercase;
+  margin-top: 15px;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
