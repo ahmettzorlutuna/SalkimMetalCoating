@@ -1,16 +1,97 @@
-# React + Vite
+# SalkimBarkod Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + TypeScript + Vite frontend application for the SalkimBarkod product tracking system.
 
-Currently, two official plugins are available:
+## Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **React 19** - UI library
+- **TypeScript** - Type safety
+- **Vite** - Build tool and dev server
+- **React Router** - Client-side routing
+- **React Bootstrap** - UI components
+- **Axios** - HTTP client
+- **Bootstrap 5** - CSS framework
 
-## React Compiler
+## Development
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+# Install dependencies
+npm install
 
-## Expanding the ESLint configuration
+# Start dev server (http://localhost:5173)
+npm run dev
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+# Build for production
+npm run build
+
+# Preview production build
+npm run preview
+
+# Lint code
+npm run lint
+```
+
+## Project Structure
+
+```
+src/
+├── api/              # API client configuration
+│   └── api.ts        # Axios instance with auth interceptor
+├── components/       # Reusable components
+│   ├── LayoutComponent.tsx
+│   ├── ProtectedRouteComponent.tsx
+│   └── SidebardComponent.tsx
+├── context/          # React Context
+│   ├── AuthContext.ts
+│   └── AuthProvider.tsx
+├── hooks/            # Custom hooks
+│   └── useAuth.ts
+├── pages/            # Page components
+│   ├── LoginPage.tsx
+│   ├── DashboardPage.tsx
+│   ├── CustomersPage.tsx
+│   ├── ProductTypesPage.tsx
+│   ├── ColorsPage.tsx
+│   ├── JobsListPage.tsx
+│   ├── NewJobPage.tsx
+│   ├── ShipmentsListPage.tsx
+│   ├── NewShipmentPage.tsx
+│   └── UsersPage.tsx
+├── App.tsx           # Main app component with routes
+├── main.tsx          # Application entry point
+└── index.css         # Global styles
+```
+
+## Features
+
+### User Features
+- Job entry (product receiving)
+- Job listing
+- Shipment creation
+- Shipment listing
+- Dashboard with statistics
+
+### Admin Features
+- All user features
+- Customer management (CRUD)
+- Product type management (CRUD)
+- Color management (CRUD)
+- User management
+
+## Authentication
+
+The app uses JWT-based authentication. Tokens are stored in localStorage and automatically included in API requests via Axios interceptors.
+
+## API Integration
+
+API base URL: `http://localhost:3000/api`
+
+All API calls are made through the configured Axios instance in `src/api/api.ts`.
+
+## TypeScript
+
+This project uses TypeScript with strict mode enabled. All components, hooks, and utilities are fully typed.
+
+## Environment
+
+Make sure the backend API is running on `http://localhost:3000` before starting the frontend development server.
