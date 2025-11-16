@@ -1,108 +1,43 @@
-import { useState, useEffect } from "react";
-import api from '../api/api';
-import { Row, Col, Card, Spinner, Alert } from "react-bootstrap";
+// src/pages/DashboardPage.tsx
+import { People, BarChart, Bell, GearFill } from "react-bootstrap-icons";
+import Sidebar from "../components/Sidebar";
+import "./css/DashboardPage.css";
 
-interface Stats {
-  jobsGelen: number;
-  jobsKaplamada: number;
-  jobsTamamlandi: number;
-  sevkedilenBugun: number;
-}
-
-function DashboardPage() {
-  const [stats, setStats] = useState<Stats | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  const fetchStats = async () => {
-    try {
-      setLoading(true);
-      setError(null);
-
-      const response = await api.get<Stats>('/dashboard/stats');
-      setStats(response.data);
-    } catch (err) {
-      setError("İstatistikler yüklenemedi. Lütfen tekrar deneyin.");
-      console.error(err);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchStats();
-  }, []);
-
-  if (loading) {
-    return (
-      <div className="text-center mt-5">
-        <Spinner animation="border" role="status">
-          <span className="visually-hidden">Yükleniyor...</span>
-        </Spinner>
-        <p>Veriler yükleniyor...</p>
-      </div>
-    );
-  }
-  
-  if (error) {
-    return <Alert variant="danger">{error}</Alert>;
-  }
-
-  if (!stats) {
-    return <Alert variant="warning">Veri bulunamadı.</Alert>;
-  }
+export default function DashboardPage() {
+  const cards = [
+    { title: "KART 1", icon: People, value: 3 },
+    { title: "KART 2", icon: Bell, value: 1 },
+    { title: "KART 3", icon: BarChart, value: "1%" },
+    { title: "KART 4", icon: GearFill, value: "TEST" },
+  ];
 
   return (
-    <div>
-      <h2 className="mb-4">Ana Panel (Dashboard)</h2>
-      <Row>
-        <Col md={3}>
-          <Card bg="primary" text="white" className="mb-3">
-            <Card.Body>
-              <Card.Title>📥 YENİ GELEN İŞLER</Card.Title>
-              <Card.Text style={{ fontSize: "2.5rem", fontWeight: "bold" }}>
-                {stats.jobsGelen}
-              </Card.Text>
-              <Card.Subtitle>Parti (Kaplama Bekliyor)</Card.Subtitle>
-            </Card.Body>
-          </Card>
-        </Col>
-        <Col md={3}>
-          <Card bg="warning" text="dark" className="mb-3">
-            <Card.Body>
-              <Card.Title>⚙️ AKTİF KAPLAMADA</Card.Title>
-              <Card.Text style={{ fontSize: "2.5rem", fontWeight: "bold" }}>
-                {stats.jobsKaplamada}
-              </Card.Text>
-              <Card.Subtitle>Parti (İşlemde)</Card.Subtitle>
-            </Card.Body>
-          </Card>
-        </Col>
-        <Col md={3}>
-          <Card bg="success" text="white" className="mb-3">
-            <Card.Body>
-              <Card.Title>✅ SEVK BEKLEYENLER</Card.Title>
-              <Card.Text style={{ fontSize: "2.5rem", fontWeight: "bold" }}>
-                {stats.jobsTamamlandi}
-              </Card.Text>
-              <Card.Subtitle>Parti (Paketlenecek)</Card.Subtitle>
-            </Card.Body>
-          </Card>
-        </Col>
-        <Col md={3}>
-          <Card bg="info" text="white" className="mb-3">
-            <Card.Body>
-              <Card.Title>🚚 BUGÜN SEVK EDİLEN</Card.Title>
-              <Card.Text style={{ fontSize: "2.5rem", fontWeight: "bold" }}>
-                {stats.sevkedilenBugun}
-              </Card.Text>
-              <Card.Subtitle>Parti (Tamamlandı)</Card.Subtitle>
-            </Card.Body>
-          </Card>
-        </Col>
-      </Row>
+    <div className="d-flex vh-100">
+      {/* ORTAK SIDEBAR */}
+      <Sidebar />
+
+      {/* MAIN CONTENT */}
+      <main className="main-content p-5">
+        <h2>Hoşgeldin 👋</h2>
+
+        <div className="row g-4 mt-3">
+          {cards.map((card, index) => {
+            const Icon = card.icon;
+
+            return (
+              <div key={index} className="col-md-6 col-xl-3">
+                <div className="dashboard-card p-3">
+                  <div className="d-flex justify-content-between align-items-center mb-2">
+                    <h5>{card.title}</h5>
+                    <Icon />
+                  </div>
+                  <h3>{card.value}</h3>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </main>
     </div>
   );
 }
-
-export default DashboardPage;

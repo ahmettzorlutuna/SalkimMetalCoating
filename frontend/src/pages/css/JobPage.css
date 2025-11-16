@@ -1,0 +1,223 @@
+.job-page-container {
+  color: var(--text);
+}
+
+/* Barkod input */
+.barcode-input {
+  height: 55px;
+  font-size: 1.2rem;
+  border-radius: 10px;
+  background-color: var(--card-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  transition: all 0.2s;
+}
+
+.barcode-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 10px var(--accent-glow);
+}
+
+/* Genel form elemanları (input + select) */
+.job-page-container .form-control,
+.job-page-container .form-select {
+  background-color: var(--card-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition: all 0.2s;
+}
+
+.job-page-container .form-control:focus,
+.job-page-container .form-select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 10px var(--accent-glow);
+}
+
+/* Tablo */
+.job-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--card-bg);
+  color: var(--text);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.job-table th {
+  padding: 12px;
+  background-color: rgba(40, 40, 62, 0.85);
+  border-bottom: 2px solid var(--border);
+}
+
+.job-table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Satır hover */
+.job-row {
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.job-row:hover {
+  background-color: rgba(60, 60, 90, 0.8);
+  transform: scale(1.01);
+}
+
+/* Popup overlay */
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.35);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+/* Popup card */
+.popup-card {
+  background-color: var(--card-bg);
+  color: var(--text);
+  border-radius: 16px;
+  padding: 2rem;
+  width: 500px;
+  max-width: 95%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  position: relative;
+}
+
+/* İş detay bilgi bloğu */
+.job-detail-info {
+  margin-top: 0.5rem;
+  text-align: left;
+  font-size: 0.95rem;
+}
+
+.job-detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.job-detail-label {
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+.job-detail-value {
+  font-weight: 500;
+  text-align: right;
+}
+
+.job-page-container .main-content {
+  height: 100vh;
+  overflow-y: auto;
+  padding-bottom: 40px; /* altta boşluk */
+}
+
+/* FİLTRE CONTAINER */
+.filter-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  padding: 20px;
+  background-color: var(--card-bg-2);
+  border-radius: 12px;
+  border: 1px solid black
+}
+
+.filter-container .filter-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.filter-container .clear-btn {
+  grid-column: 4;
+  align-self: end;
+  padding: 6px 12px;
+  font-size: 0.9rem;
+  height: auto;
+  border-radius: 12px;
+}
+
+/* ===================== DARK MODE ===================== */
+
+[data-theme="dark"] .job-table {
+  background-color: #1c1c2e;
+  color: #fff;
+}
+
+[data-theme="dark"] .job-table th {
+  background-color: #2a2a44;
+  border-bottom: 2px solid #444;
+}
+
+[data-theme="dark"] .job-table td {
+  border-bottom: 1px solid #444;
+}
+
+[data-theme="dark"] .job-row:hover {
+  background-color: #3a3a60;
+}
+
+[data-theme="dark"] .popup-card {
+  background-color: #1c1c2e;
+  color: #fff;
+}
+
+/* Dark mode'da form elemanları */
+[data-theme="dark"] .job-page-container .form-control,
+[data-theme="dark"] .job-page-container .form-select {
+  background-color: #1c1c2e !important;
+  color: #fff !important;
+  border-color: #444 !important;
+}
+
+[data-theme="dark"] .job-page-container .form-select option {
+  background-color: #1c1c2e;
+  color: #fff;
+}
+
+/* ===================== LIGHT MODE ÖZEL ===================== */
+/* Light mode'da border'ları koyulaştır – barkod input + tüm form elemanları */
+
+[data-theme="light"] .barcode-input {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border: 1px solid #000000 !important;
+}
+
+[data-theme="light"] .job-page-container .form-control,
+[data-theme="light"] .job-page-container .form-select {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border: 1px solid #000000 !important;
+}
+
+/* Light mode’da checkbox kenarlıkları & tik rengi */
+[data-theme="light"] .job-page-container input[type="checkbox"] {
+  accent-color: #000000;
+  border: 1px solid #000000;
+}
+
+/* LIGHT MODE tablo renkleri */
+[data-theme="light"] .job-table th {
+  background-color: #f1f1f1;
+  color: #000;
+  border-bottom: 2px solid #ccc;
+}
+
+[data-theme="light"] .job-table td {
+  background-color: #fafafa;
+  color: #000;
+  border-bottom: 2px solid #ccc;
+}

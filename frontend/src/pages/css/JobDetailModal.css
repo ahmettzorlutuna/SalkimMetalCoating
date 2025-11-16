@@ -1,0 +1,86 @@
+.jobs-page-container {
+  padding: 2rem;
+  color: var(--text);
+}
+
+/* Barkod Input */
+.barcode-box input {
+  width: 300px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--secondary);
+  background: var(--card-bg);
+  color: var(--text);
+  outline: none;
+  transition: 0.2s;
+}
+
+.barcode-box input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 6px var(--accent);
+}
+
+/* Tablo */
+.jobs-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card-bg);
+  color: var(--text);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.jobs-table th {
+  background: var(--accent);
+  color: white;
+  padding: 12px;
+}
+
+.jobs-table td {
+  padding: 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.jobs-table tr {
+  transition: 0.2s;
+  cursor: pointer;
+}
+
+.jobs-table tr:hover {
+  background: rgba(255,255,255,0.06);
+  border-left: 4px solid var(--accent);
+}
+
+/* Popup */
+.job-detail-popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.popup-box {
+  background: var(--card-bg);
+  padding: 2rem;
+  width: 420px;
+  border-radius: 12px;
+  box-shadow: 0 0 12px rgba(0,0,0,0.4);
+  color: var(--text);
+}
+
+.popup-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1rem;
+}
+
+.close-btn {
+  margin-top: 1rem;
+  background: var(--secondary);
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}

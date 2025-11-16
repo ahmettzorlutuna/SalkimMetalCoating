@@ -1,97 +1,73 @@
-# SalkimBarkod Frontend
+# React + TypeScript + Vite
 
-React + TypeScript + Vite frontend application for the SalkimBarkod product tracking system.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-## Tech Stack
+Currently, two official plugins are available:
 
-- **React 19** - UI library
-- **TypeScript** - Type safety
-- **Vite** - Build tool and dev server
-- **React Router** - Client-side routing
-- **React Bootstrap** - UI components
-- **Axios** - HTTP client
-- **Bootstrap 5** - CSS framework
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
 
-## Development
+## React Compiler
 
-```bash
-# Install dependencies
-npm install
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-# Start dev server (http://localhost:5173)
-npm run dev
+## Expanding the ESLint configuration
 
-# Build for production
-npm run build
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
 
-# Preview production build
-npm run preview
+```js
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
 
-# Lint code
-npm run lint
+      // Remove tseslint.configs.recommended and replace with this
+      tseslint.configs.recommendedTypeChecked,
+      // Alternatively, use this for stricter rules
+      tseslint.configs.strictTypeChecked,
+      // Optionally, add this for stylistic rules
+      tseslint.configs.stylisticTypeChecked,
+
+      // Other configs...
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
 ```
 
-## Project Structure
+You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
 
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
+
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+      // Enable lint rules for React
+      reactX.configs['recommended-typescript'],
+      // Enable lint rules for React DOM
+      reactDom.configs.recommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
 ```
-src/
-├── api/              # API client configuration
-│   └── api.ts        # Axios instance with auth interceptor
-├── components/       # Reusable components
-│   ├── LayoutComponent.tsx
-│   ├── ProtectedRouteComponent.tsx
-│   └── SidebardComponent.tsx
-├── context/          # React Context
-│   ├── AuthContext.ts
-│   └── AuthProvider.tsx
-├── hooks/            # Custom hooks
-│   └── useAuth.ts
-├── pages/            # Page components
-│   ├── LoginPage.tsx
-│   ├── DashboardPage.tsx
-│   ├── CustomersPage.tsx
-│   ├── ProductTypesPage.tsx
-│   ├── ColorsPage.tsx
-│   ├── JobsListPage.tsx
-│   ├── NewJobPage.tsx
-│   ├── ShipmentsListPage.tsx
-│   ├── NewShipmentPage.tsx
-│   └── UsersPage.tsx
-├── App.tsx           # Main app component with routes
-├── main.tsx          # Application entry point
-└── index.css         # Global styles
-```
-
-## Features
-
-### User Features
-- Job entry (product receiving)
-- Job listing
-- Shipment creation
-- Shipment listing
-- Dashboard with statistics
-
-### Admin Features
-- All user features
-- Customer management (CRUD)
-- Product type management (CRUD)
-- Color management (CRUD)
-- User management
-
-## Authentication
-
-The app uses JWT-based authentication. Tokens are stored in localStorage and automatically included in API requests via Axios interceptors.
-
-## API Integration
-
-API base URL: `http://localhost:3000/api`
-
-All API calls are made through the configured Axios instance in `src/api/api.ts`.
-
-## TypeScript
-
-This project uses TypeScript with strict mode enabled. All components, hooks, and utilities are fully typed.
-
-## Environment
-
-Make sure the backend API is running on `http://localhost:3000` before starting the frontend development server.

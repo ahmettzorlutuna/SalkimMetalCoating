@@ -1,0 +1,285 @@
+/* ============================= */
+/*          SIDEBAR GENEL        */
+/* ============================= */
+
+.sidebar-container {
+  width: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 32px 20px;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.25s ease;
+  background-color: var(--sidebar-bg);
+  color: var(--text);
+}
+
+.sidebar-container.collapsed {
+  width: 80px;
+  padding: 24px 12px;
+  align-items: center;
+}
+
+/* HEADER & LOGO */
+
+.sidebar-header {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 36px;
+}
+
+.sidebar-logo {
+  border-radius: 12px;
+  padding: 8px;
+  width: 225px;
+  object-fit: contain;
+}
+
+/* toggle butonu */
+
+.sidebar-toggle-btn {
+  align-self: flex-start;
+  margin-bottom: 18px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 999px;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6d8bb7;
+  transition: background 0.2s ease;
+}
+
+.sidebar-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.sidebar-container.collapsed .sidebar-header {
+  margin-bottom: 26px;
+}
+
+/* ============================= */
+/*           NAV ITEM’LAR        */
+/* ============================= */
+
+.sidebar-nav {
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.sidebar-nav li {
+  margin-bottom: 14px;
+}
+
+.sidebar-item {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+
+  color: #6d8bb7 !important;
+}
+
+.sidebar-icon {
+  font-size: 1.4rem;
+  width: 26px;
+  height: 26px;
+  min-width: 26px;
+  color: #6d8bb7 !important;
+}
+
+.sidebar-label {
+  margin-left: 2px;
+}
+
+/* collapsed: sadece ikonlar, ortalı */
+
+.sidebar-container.collapsed .sidebar-item {
+  justify-content: center;
+  padding: 10px 0;
+}
+
+.sidebar-container.collapsed .sidebar-label {
+  display: none;
+}
+
+/* glow çerçevesi */
+
+.sidebar-item::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 12px;
+  border: 2px solid var(--hover-glow);
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.9);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+/* HOVER – SAĞA KAYMA YOK */
+
+.sidebar-item:hover {
+  color: #89b3ff !important;
+}
+
+.sidebar-item:hover .sidebar-icon {
+  color: #89b3ff !important;
+}
+
+.sidebar-item:hover::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ACTIVE (SEÇİLİ) ITEM */
+
+.sidebar-item.active {
+  font-weight: 600;
+  color: #4da3ff !important;
+}
+
+.sidebar-item.active .sidebar-icon {
+  color: #4da3ff !important;
+}
+
+/* Sol çizgi */
+
+.sidebar-item.active::before {
+  content: "";
+  position: absolute;
+  left: -10px;
+  width: 4px;
+  height: 70%;
+  background: #4da3ff;
+  border-radius: 999px;
+}
+
+/* EXIT BUTTON */
+
+.sidebar-logout {
+  margin-top: 8px;
+  color: #ff4d4d !important;
+}
+
+.sidebar-logout .sidebar-icon {
+  color: #ff4d4d !important;
+}
+
+.sidebar-logout:hover::after {
+  border-color: rgba(255, 77, 77, 0.4);
+}
+
+/* ============================= */
+/*          FOOTER / THEME       */
+/* ============================= */
+
+.sidebar-footer {
+  margin-top: auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Theme button */
+
+.theme-btn {
+  position: relative;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border-radius: 50px;
+}
+
+.theme-btn::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 2px solid var(--hover-glow);
+  border-radius: 50px;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.8);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.theme-btn:hover::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ============================= */
+/*        DARK / LIGHT VARS      */
+/* ============================= */
+
+[data-theme="dark"] {
+  --bg: #1e1e2f;
+  --main-bg: #282840;
+  --card-bg: #323254;
+  --text: #fff;
+  --secondary: #b0b0d0;
+  --sidebar-bg: #1c1c2e;
+  --hover-glow: rgba(255, 255, 255, 0.15);
+}
+
+[data-theme="light"] {
+  --bg: #f4f5f7;
+  --main-bg: #ffffff;
+  --card-bg: #ffffff;
+  --text: #1c1c1c;
+  --secondary: #555;
+  --sidebar-bg: #e5e5f0;
+  --hover-glow: rgba(0, 0, 0, 0.1);
+}
+
+/* ============================= */
+/*        FORM GENEL STİLLER     */
+/* ============================= */
+
+.form-control {
+  background-color: var(--card-bg) !important;
+  color: var(--text) !important;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.form-control::placeholder {
+  color: var(--secondary) !important;
+}
+
+.input-group-text {
+  background-color: var(--card-bg) !important;
+  color: var(--text) !important;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+/* Main content (tüm sayfalar) */
+
+.main-content {
+  flex-grow: 1;
+  padding: 2rem;
+  transition: all 0.3s ease;
+  background-color: var(--main-bg);
+  color: var(--text);
+}

@@ -1,0 +1,33 @@
+/* Sadece dashboard kartı stilleri */
+
+/* ---------------- DASHBOARD CARD ---------------- */
+.dashboard-card {
+  position: relative;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  transition: all 0.3s ease;
+  background-color: var(--card-bg);
+  color: var(--text);
+}
+
+/* Dashboard card hover çerçeve */
+.dashboard-card::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  border: 2px solid var(--hover-glow);
+  border-radius: 16px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  transform: scale(0.9);
+}
+
+.dashboard-card:hover::after {
+  opacity: 1;
+  transform: scale(1);
+}
