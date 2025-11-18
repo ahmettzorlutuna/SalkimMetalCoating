@@ -10,4 +10,10 @@ router.get(
   dashboardController.getDashboardStats
 );
 
+router.get(
+  '/detailed', 
+  [authMiddleware.checkToken], 
+  dashboardController.getDetailedStats
+);
+
 export default router;
