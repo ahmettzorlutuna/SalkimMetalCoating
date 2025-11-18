@@ -11,6 +11,7 @@ import {
   PeopleFill,
   PersonPlusFill,
   BoxArrowRight,
+  Diagram3,
 } from "react-bootstrap-icons";
 
 function SidebarComponent() {
@@ -52,27 +53,25 @@ function SidebarComponent() {
         </LinkContainer>
         {user?.role === "admin" && (
           <React.Fragment>
-            <div className="sidebar-heading">Ana Veri Yönetimi</div>
+            <div className="sidebar-heading">🔧 Admin Panel</div>
             <LinkContainer to="/customers">
               <Nav.Link>
                 <PeopleFill className="me-2" /> Müşteriler
               </Nav.Link>
             </LinkContainer>
-            <LinkContainer to="/product-types">
+            <LinkContainer to="/coatings">
               <Nav.Link>
-                <Database className="me-2" /> Ürün Tipleri
+                <Database className="me-2" /> Kaplama Türleri
               </Nav.Link>
             </LinkContainer>
-            <LinkContainer to="/colors">
-              <Nav.Link>
-                <Database className="me-2" /> Renkler
-              </Nav.Link>
-            </LinkContainer>
-
-            <div className="sidebar-heading">Sistem Yönetimi</div>
             <LinkContainer to="/users">
               <Nav.Link>
                 <PersonPlusFill className="me-2" /> Kullanıcılar
+              </Nav.Link>
+            </LinkContainer>
+            <LinkContainer to="/departments">
+              <Nav.Link>
+                <Diagram3 className="me-2" /> Bölümler
               </Nav.Link>
             </LinkContainer>
           </React.Fragment>
