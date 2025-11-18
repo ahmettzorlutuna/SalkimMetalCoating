@@ -1,22 +1,35 @@
 import { DataTypes, Model, Optional } from 'sequelize';
 import sequelize from '../db_config';
 
+// Birim tipleri
+type ShipmentUnit = 'kg' | 'adet' | 'lt' | 'm';
+
+// YENİ ŞEMA: Bir sevkiyat birden fazla job içerebilir
 interface ShipmentAttributes {
   id: number;
-  job_id: number;
-  quantity_shipped: number;
-  shipped_date: Date;
-  shipped_by_user_id: number;
+  shipment_barcode: string;
+  customer_id: number;
+  shipment_date: Date;
+  total_quantity: number;
+  unit: ShipmentUnit;
+  job_ids: number[]; // PostgreSQL array - birden fazla job
+  created_by_user_id: number;
+  notes: string | null;
 }
 
-interface ShipmentCreationAttributes extends Optional<ShipmentAttributes, 'id' | 'shipped_date'> {}
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+interface ShipmentCreationAttributes extends Optional<ShipmentAttributes, 'id' | 'shipment_date' | 'notes'> {}
 
 class Shipment extends Model<ShipmentAttributes, ShipmentCreationAttributes> implements ShipmentAttributes {
   public id!: number;
-  public job_id!: number;
-  public quantity_shipped!: number;
-  public shipped_date!: Date;
-  public shipped_by_user_id!: number;
+  public shipment_barcode!: string;
+  public customer_id!: number;
+  public shipment_date!: Date;
+  public total_quantity!: number;
+  public unit!: ShipmentUnit;
+  public job_ids!: number[];
+  public created_by_user_id!: number;
+  public notes!: string | null;
 }
 
 Shipment.init({
@@ -25,21 +38,53 @@ Shipment.init({
     primaryKey: true,
     autoIncrement: true,
   },
-  job_id: {
-    type: DataTypes.INTEGER,
-    allowNull: false
+  shipment_barcode: {
+    type: DataTypes.STRING(50),
+    allowNull: false,
+    unique: true
   },
-  quantity_shipped: {
+  customer_id: {
     type: DataTypes.INTEGER,
-    allowNull: false
+    allowNull: false,
+    references: {
+      model: 'customers',
+      key: 'id'
+    }
   },
-  shipped_date: {
+  shipment_date: {
     type: DataTypes.DATE,
     defaultValue: DataTypes.NOW
   },
-  shipped_by_user_id: {
-    type: DataTypes.INTEGER,
+  total_quantity: {
+    type: DataTypes.DECIMAL(10, 3),
+    allowNull: false,
+    validate: {
+      min: 0.001
+    }
+  },
+  unit: {
+    type: DataTypes.STRING(10),
+    allowNull: false,
+    defaultValue: 'kg',
+    validate: {
+      isIn: [['kg', 'adet', 'lt', 'm']]
+    }
+  },
+  job_ids: {
+    type: DataTypes.ARRAY(DataTypes.INTEGER),
     allowNull: false
+  },
+  created_by_user_id: {
+    type: DataTypes.INTEGER,
+    allowNull: false,
+    references: {
+      model: 'users',
+      key: 'id'
+    }
+  },
+  notes: {
+    type: DataTypes.TEXT,
+    allowNull: true
   }
 }, {
   sequelize,
