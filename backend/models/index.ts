@@ -2,46 +2,53 @@ import { Sequelize } from 'sequelize';
 import sequelize from '../db_config';
 import Job from './job.model';
 import Customer from './customer.model';
-import ProductType from './productType.model';
+import Department from './department.model';
+import Coating from './coating.model';
 import Shipment from './shipment.model';
 import User from './user.model';
-import Color from './color.model';
+
+// ============================================
+// MODEL İLİŞKİLERİ (ASSOCIATIONS)
+// ============================================
+
+// User -> Department ilişkisi
+User.belongsTo(Department, { as: 'department', foreignKey: 'department_id' });
+Department.hasMany(User, { foreignKey: 'department_id' });
 
 // User associations
 User.hasMany(Job, { foreignKey: 'created_by_user_id' });
-User.hasMany(ProductType, { foreignKey: 'created_by_user_id' });
+User.hasMany(Coating, { foreignKey: 'created_by_user_id' });
 User.hasMany(Customer, { foreignKey: 'created_by_user_id' });
-User.hasMany(Shipment, { foreignKey: 'shipped_by_user_id' });
-User.hasMany(Color, { foreignKey: 'created_by_user_id' });
-
-Customer.belongsTo(User, { as: 'creator', foreignKey: 'created_by_user_id' });
-ProductType.belongsTo(User, { as: 'creator', foreignKey: 'created_by_user_id' });
-Job.belongsTo(User, { as: 'creator', foreignKey: 'created_by_user_id' });
-Shipment.belongsTo(User, { as: 'shipper', foreignKey: 'shipped_by_user_id' });
-Color.belongsTo(User, { as: 'creator', foreignKey: 'created_by_user_id' });
+User.hasMany(Shipment, { foreignKey: 'created_by_user_id' });
 
 // Customer associations
+Customer.belongsTo(User, { as: 'creator', foreignKey: 'created_by_user_id' });
 Customer.hasMany(Job, { foreignKey: 'customer_id' });
+Customer.hasMany(Shipment, { foreignKey: 'customer_id' });
+
+// Coating associations (ESKİ: ProductType + Color, YENİ: Coating)
+Coating.belongsTo(User, { as: 'creator', foreignKey: 'created_by_user_id' });
+Coating.hasMany(Job, { foreignKey: 'coating_id' });
+
+// Department associations
+Department.hasMany(Job, { foreignKey: 'department_id' });
+
+// Job associations
+Job.belongsTo(User, { as: 'creator', foreignKey: 'created_by_user_id' });
 Job.belongsTo(Customer, { foreignKey: 'customer_id' });
+Job.belongsTo(Coating, { foreignKey: 'coating_id' }); // ESKİ: product_type_id + color_id
+Job.belongsTo(Department, { foreignKey: 'department_id' });
 
-// ProductType associations
-ProductType.hasMany(Job, { foreignKey: 'product_type_id' });
-Job.belongsTo(ProductType, { foreignKey: 'product_type_id' });
-
-// Color associations
-Color.hasMany(Job, { foreignKey: 'color_id' });
-Job.belongsTo(Color, { foreignKey: 'color_id' });
-
-// Job-Shipment associations
-Job.hasMany(Shipment, { foreignKey: 'job_id' });
-Shipment.belongsTo(Job, { foreignKey: 'job_id' });
+// Shipment associations
+Shipment.belongsTo(User, { as: 'creator', foreignKey: 'created_by_user_id' });
+Shipment.belongsTo(Customer, { foreignKey: 'customer_id' });
 
 interface DB {
   sequelize: Sequelize;
   Job: typeof Job;
   Customer: typeof Customer;
-  ProductType: typeof ProductType;
-  Color: typeof Color;
+  Department: typeof Department;
+  Coating: typeof Coating;
   Shipment: typeof Shipment;
   User: typeof User;
 }
@@ -50,8 +57,8 @@ const db: DB = {
   sequelize,
   Job,
   Customer,
-  ProductType,
-  Color,
+  Department,
+  Coating,
   Shipment,
   User
 };
