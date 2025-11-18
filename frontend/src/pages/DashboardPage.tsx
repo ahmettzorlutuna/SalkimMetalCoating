@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import api from '../api/api';
-import { Row, Col, Card, Spinner, Alert } from "react-bootstrap";
+import { Row, Col, Card, Spinner, Alert, ProgressBar } from "react-bootstrap";
 
 interface DashboardStats {
   today: {
@@ -29,8 +29,29 @@ interface DashboardStats {
   }>;
 }
 
+interface DetailedStats {
+  by_coating: Array<{
+    coating_id: number;
+    total_quantity: number;
+    job_count: number;
+    Coating: {
+      name: string;
+      unit: string;
+    };
+  }>;
+  by_department: Array<{
+    department_id: number;
+    total_quantity: number;
+    job_count: number;
+    Department: {
+      name: string;
+    };
+  }>;
+}
+
 function DashboardPage() {
   const [stats, setStats] = useState<DashboardStats | null>(null);
+  const [detailedStats, setDetailedStats] = useState<DetailedStats | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -39,8 +60,13 @@ function DashboardPage() {
       setLoading(true);
       setError(null);
 
-      const response = await api.get<DashboardStats>('/dashboard/stats');
-      setStats(response.data);
+      const [statsRes, detailedRes] = await Promise.all([
+        api.get<DashboardStats>('/dashboard/stats'),
+        api.get<DetailedStats>('/dashboard/detailed')
+      ]);
+      
+      setStats(statsRes.data);
+      setDetailedStats(detailedRes.data);
     } catch {
       setError("İstatistikler yüklenemedi. Lütfen tekrar deneyin.");
     } finally {
@@ -239,6 +265,80 @@ function DashboardPage() {
               </Col>
             ))}
           </Row>
+        </>
+      )}
+
+      {/* KAPLAMA TÜRÜNE GÖRE DAĞILIM */}
+      {detailedStats?.by_coating && detailedStats.by_coating.length > 0 && (
+        <>
+          <h5 className="text-muted mb-3 mt-5">
+            <i className="bi bi-palette-fill me-2"></i>
+            Kaplama Türüne Göre İş Dağılımı
+          </h5>
+          <Card className="shadow-sm mb-4">
+            <Card.Body>
+              {detailedStats.by_coating.map((coating) => {
+                const maxQuantity = Math.max(...detailedStats.by_coating.map(c => Number(c.total_quantity)));
+                const percentage = (Number(coating.total_quantity) / maxQuantity) * 100;
+                
+                return (
+                  <div key={coating.coating_id} className="mb-3">
+                    <div className="d-flex justify-content-between align-items-center mb-1">
+                      <div>
+                        <strong>{coating.Coating.name}</strong>
+                        <span className="text-muted ms-2">({coating.job_count} iş)</span>
+                      </div>
+                      <span className="text-primary fw-bold">
+                        {Number(coating.total_quantity).toFixed(2)} {coating.Coating.unit}
+                      </span>
+                    </div>
+                    <ProgressBar 
+                      now={percentage} 
+                      variant="primary" 
+                      style={{ height: '8px' }}
+                    />
+                  </div>
+                );
+              })}
+            </Card.Body>
+          </Card>
+        </>
+      )}
+
+      {/* BÖLÜME GÖRE DAĞILIM */}
+      {detailedStats?.by_department && detailedStats.by_department.length > 0 && (
+        <>
+          <h5 className="text-muted mb-3 mt-5">
+            <i className="bi bi-diagram-3 me-2"></i>
+            Bölümlere Göre İş Dağılımı
+          </h5>
+          <Card className="shadow-sm mb-4">
+            <Card.Body>
+              {detailedStats.by_department.map((dept) => {
+                const maxQuantity = Math.max(...detailedStats.by_department.map(d => Number(d.total_quantity)));
+                const percentage = (Number(dept.total_quantity) / maxQuantity) * 100;
+                
+                return (
+                  <div key={dept.department_id} className="mb-3">
+                    <div className="d-flex justify-content-between align-items-center mb-1">
+                      <div>
+                        <strong>{dept.Department.name}</strong>
+                        <span className="text-muted ms-2">({dept.job_count} iş)</span>
+                      </div>
+                      <span className="text-success fw-bold">
+                        {Number(dept.total_quantity).toFixed(2)} kg
+                      </span>
+                    </div>
+                    <ProgressBar 
+                      now={percentage} 
+                      variant="success" 
+                      style={{ height: '8px' }}
+                    />
+                  </div>
+                );
+              })}
+            </Card.Body>
+          </Card>
         </>
       )}
     </div>
