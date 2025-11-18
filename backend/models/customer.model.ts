@@ -1,20 +1,31 @@
 import { DataTypes, Model, Optional } from 'sequelize';
 import sequelize from '../db_config';
 
+// TypeScript Interface - Müşteri nesnesinin şekli
 interface CustomerAttributes {
   id: number;
   name: string;
-  contact_info: string | null;
+  phone: string | null;
+  address: string | null;
+  description: string | null;
   created_by_user_id: number;
+  created_at: Date;
+  updated_at: Date;
 }
 
-interface CustomerCreationAttributes extends Optional<CustomerAttributes, 'id' | 'contact_info'> {}
+// Oluşturulurken bazı alanlar opsiyonel
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+interface CustomerCreationAttributes extends Optional<CustomerAttributes, 'id' | 'phone' | 'address' | 'description' | 'created_at' | 'updated_at'> {}
 
 class Customer extends Model<CustomerAttributes, CustomerCreationAttributes> implements CustomerAttributes {
   public id!: number;
   public name!: string;
-  public contact_info!: string | null;
+  public phone!: string | null;
+  public address!: string | null;
+  public description!: string | null;
   public created_by_user_id!: number;
+  public created_at!: Date;
+  public updated_at!: Date;
 }
 
 Customer.init({
@@ -24,23 +35,43 @@ Customer.init({
     autoIncrement: true,
   },
   name: {
-    type: DataTypes.STRING,
+    type: DataTypes.STRING(200),
     allowNull: false,
     unique: true,
   },
-  contact_info: {
+  phone: {
+    type: DataTypes.STRING(20),
+    allowNull: true,
+  },
+  address: {
+    type: DataTypes.TEXT,
+    allowNull: true,
+  },
+  description: {
     type: DataTypes.TEXT,
     allowNull: true,
   },
   created_by_user_id: {
     type: DataTypes.INTEGER,
     allowNull: false,
+    references: {
+      model: 'users',
+      key: 'id'
+    }
+  },
+  created_at: {
+    type: DataTypes.DATE,
+    defaultValue: DataTypes.NOW
+  },
+  updated_at: {
+    type: DataTypes.DATE,
+    defaultValue: DataTypes.NOW
   }
 }, {
   sequelize,
   modelName: 'Customer',
   tableName: 'customers',
-  timestamps: false,
+  timestamps: false, // Manuel yönetiyoruz
 });
 
 export default Customer;
