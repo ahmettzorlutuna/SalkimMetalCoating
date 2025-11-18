@@ -10,9 +10,9 @@ import JobsListPage from './pages/JobsListPage';
 import NewShipmentPage from './pages/NewShipmentPage';
 import ShipmentsListPage from './pages/ShipmentsListPage';
 import CustomersPage from './pages/CustomersPage';
-import ProductTypesPage from './pages/ProductTypesPage';
-import ColorsPage from './pages/ColorsPage';
+import CoatingsPage from './pages/CoatingsPage';
 import UsersPage from './pages/UsersPage';
+import DepartmentsPage from './pages/DepartmentsPage';
 
 function App() {
   return (
@@ -25,9 +25,9 @@ function App() {
           <Route path="/shipments/new" element={<NewShipmentPage />} />
           <Route path="/shipments" element={<ShipmentsListPage />} />
           <Route path="/customers" element={<CustomersPage />} />
-          <Route path="/product-types" element={<ProductTypesPage />} />
-          <Route path="/colors" element={<ColorsPage />} />
+          <Route path="/coatings" element={<CoatingsPage />} />
           <Route path="/users" element={<UsersPage />} />
+          <Route path="/departments" element={<DepartmentsPage />} />
         </Route>
       </Route>
       <Route element={<PublicRoute />}>
