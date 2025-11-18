@@ -5,10 +5,10 @@ import jwt from 'jsonwebtoken';
 
 const User = db.User;
 
-interface AuthRequest extends Request {
-  userId?: number;
-  userRole?: string;
-}
+// interface AuthRequest extends Request {
+//   userId?: number;
+//   userRole?: string;
+// }
 
 export const register = async (req: Request, res: Response): Promise<Response> => {
   try {
@@ -29,12 +29,13 @@ export const register = async (req: Request, res: Response): Promise<Response> =
     return res.status(201).json({
       id: newUser.id,
       username: newUser.username,
-      role: newUser.role
+      role: newUser.role,
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
+    const err = error as Error;
     return res.status(500).json({
       message: "Kullanici kaydedilirken bir hata olustu.",
-      error: error.message
+      error: err.message
     });
   }
 };
@@ -75,10 +76,11 @@ export const login = async (req: Request, res: Response): Promise<Response> => {
       },
       token: token
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
+    const err = error as Error;
     return res.status(500).json({
       message: "Giris yapilirken bir hata olustu",
-      error: error.message
+      error: err.message
     });
   }
 };
