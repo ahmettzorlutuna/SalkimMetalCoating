@@ -23,11 +23,11 @@ function LoginPage() {
 
       login(response.data);
       navigate('/dashboard');
-    } catch (error: any) {
-      if (error.response) {
+    } catch (error: unknown) {
+      if (axios.isAxiosError(error) && error.response) {
         setError(error.response.data.message);
       } else {
-        setError("Sunucuya baglanirken bir hata olustu.");
+        setError("Sunucuya bağlanirken bir hata olustu.");
       }
     }
   };
