@@ -1,12 +1,13 @@
 import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
-import db from '../models';
-
-const User = db.User;
 
 interface AuthRequest extends Request {
   userId?: number;
   userRole?: string;
+  user?: {
+    id: number;
+    role: string;
+  };
 }
 
 interface JwtPayload {
@@ -33,6 +34,11 @@ export const checkToken = (req: AuthRequest, res: Response, next: NextFunction):
     const payload = decoded as JwtPayload;
     req.userId = payload.id;
     req.userRole = payload.role;
+    // Controller'lar için user objesi ekle
+    req.user = {
+      id: payload.id,
+      role: payload.role
+    };
     next();
   });
 };

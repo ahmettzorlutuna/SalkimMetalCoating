@@ -1,5 +1,6 @@
 import { Response } from 'express';
 import db from '../models';
+import { updateOrderStatus } from './order.controller';
 
 const Job = db.Job;
 
@@ -12,15 +13,14 @@ interface AuthRequest {
 
 export const createJob = async (req: AuthRequest, res: Response): Promise<Response> => {
   try {
-    // GÜNCEL ALANLAR: coating_id, quantity_received, notes
-    // department_id kullanıcının kendi department'ından gelecek
-    const { customer_id, coating_id, quantity_received, notes } = req.body;
+    // ZORUNLU ALANLAR: order_id, coating_id, quantity_received
+    const { order_id, coating_id, quantity_received, notes } = req.body;
 
     const created_by_user_id = req.userId;
 
-    if (!customer_id || !coating_id || !quantity_received) {
+    if (!order_id || !coating_id || !quantity_received) {
       return res.status(400).json({ 
-        message: "Zorunlu alanlar: Müşteri, Kaplama, Miktar" 
+        message: "Zorunlu alanlar: Sipariş, Kaplama, Miktar" 
       });
     }
 
@@ -29,6 +29,14 @@ export const createJob = async (req: AuthRequest, res: Response): Promise<Respon
     if (!user || !user.department_id) {
       return res.status(400).json({ 
         message: "Kullanıcıya bölüm atanmamış. Lütfen yöneticinizle iletişime geçin." 
+      });
+    }
+
+    // Sipariş var mı kontrol et
+    const order = await db.Order.findByPk(order_id as number);
+    if (!order) {
+      return res.status(404).json({ 
+        message: "Seçilen sipariş bulunamadı." 
       });
     }
 
@@ -47,15 +55,18 @@ export const createJob = async (req: AuthRequest, res: Response): Promise<Respon
 
     const newJob = await Job.create({
       job_barcode: job_barcode,
-      customer_id: customer_id as number,
+      order_id: order_id as number,
+      customer_id: order.customer_id, // Siparişten otomatik
       coating_id: coating_id as number,
       department_id: user.department_id, // Kullanıcının bölümü
       quantity_received: quantity_received as number,
       unit: coating.unit, // Coating'den otomatik
-      location: `DEPT-${user.department_id}`, // Otomatik konum
       notes: notes as string | null,
       created_by_user_id: created_by_user_id!
     });
+
+    // Sipariş durumunu güncelle
+    await updateOrderStatus(order_id as number);
 
     // İlişkili verileri yükle (frontend'de gösterim için)
     const jobWithRelations = await Job.findByPk(newJob.id, {
@@ -71,6 +82,10 @@ export const createJob = async (req: AuthRequest, res: Response): Promise<Respon
         { 
           model: db.Department,
           attributes: ['id', 'name']
+        },
+        { 
+          model: db.Order,
+          attributes: ['id', 'order_number']
         }
       ]
     });
@@ -90,8 +105,9 @@ export const getAllJobs = async (req: AuthRequest, res: Response): Promise<Respo
     const jobs = await Job.findAll({
       include: [
         { model: db.Customer },
-        { model: db.Coating }, // YENİ: Coating (eski: ProductType + Color)
-        { model: db.Department }, // YENİ: Department
+        { model: db.Coating },
+        { model: db.Department },
+        { model: db.Order, attributes: ['id', 'order_number'] },
         {
           model: db.User,
           as: 'creator',
