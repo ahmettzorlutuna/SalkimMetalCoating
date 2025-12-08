@@ -32,7 +32,7 @@ Customer.hasMany(Order, { foreignKey: 'customer_id' });
 // Coating associations (ESKİ: ProductType + Color, YENİ: Coating)
 Coating.belongsTo(User, { as: 'creator', foreignKey: 'created_by_user_id' });
 Coating.hasMany(Job, { foreignKey: 'coating_id' });
-Coating.hasMany(Order, { foreignKey: 'coating_id' });
+// Coating.hasMany(Order, { foreignKey: 'coating_id' }); // REMOVED
 
 // Department associations
 Department.hasMany(Job, { foreignKey: 'department_id' });
@@ -41,9 +41,9 @@ Department.hasMany(Order, { foreignKey: 'department_id' });
 // Order associations (YENİ!)
 Order.belongsTo(User, { as: 'creator', foreignKey: 'created_by_user_id' });
 Order.belongsTo(Customer, { foreignKey: 'customer_id' });
-Order.belongsTo(Coating, { foreignKey: 'coating_id' });
+// Order.belongsTo(Coating, { foreignKey: 'coating_id' }); // REMOVED: Order does not have coating_id
 Order.belongsTo(Department, { foreignKey: 'department_id' });
-Order.hasMany(Job, { foreignKey: 'order_id' }); // Bir sipariş birden fazla çuval içerir
+Order.hasMany(Job, { foreignKey: 'order_id', as: 'jobs' }); // Bir sipariş birden fazla çuval içerir
 
 // Job associations
 Job.belongsTo(User, { as: 'creator', foreignKey: 'created_by_user_id' });

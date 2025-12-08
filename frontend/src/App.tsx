@@ -5,7 +5,8 @@ import Layout from "./components/LayoutComponent";
 
 import LoginPage from "./pages/LoginPage";
 import Dashboard from "./pages/DashboardPage";
-import NewJobPage from './pages/NewJobPage';
+import OrdersListPage from './pages/OrdersListPage';
+import OrderEntryPage from './pages/OrderEntryPage';
 import JobsListPage from './pages/JobsListPage';
 import NewShipmentPage from './pages/NewShipmentPage';
 import ShipmentsListPage from './pages/ShipmentsListPage';
@@ -20,7 +21,10 @@ function App() {
       <Route element={<ProtectedRoute />}>
         <Route element={<Layout />}>
           <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/jobs/new" element={<NewJobPage />} />
+          <Route path="/jobs/new" element={<OrdersListPage />} />
+          <Route path="/orders" element={<OrdersListPage />} />
+          <Route path="/orders/new" element={<OrderEntryPage />} />
+          <Route path="/orders/:id" element={<OrderEntryPage />} />
           <Route path="/jobs" element={<JobsListPage />} />
           <Route path="/shipments/new" element={<NewShipmentPage />} />
           <Route path="/shipments" element={<ShipmentsListPage />} />

@@ -6,24 +6,26 @@ import Coating from '../models/coating.model';
 import Department from '../models/department.model';
 import User from '../models/user.model';
 
+import { Op } from 'sequelize';
+
 // Sipariş numarası oluştur: SIP-20241119-00001
 const generateOrderNumber = async (): Promise<string> => {
   const today = new Date();
   const dateStr = today.toISOString().slice(0, 10).replace(/-/g, ''); // 20241119
-  
+
   // Bugün oluşturulan sipariş sayısını bul
   const todayStart = new Date(today.setHours(0, 0, 0, 0));
   const todayEnd = new Date(today.setHours(23, 59, 59, 999));
-  
+
   const count = await Order.count({
     where: {
       created_at: {
-        $gte: todayStart,
-        $lte: todayEnd
+        [Op.gte]: todayStart,
+        [Op.lte]: todayEnd
       }
     }
   });
-  
+
   const sequence = String(count + 1).padStart(5, '0');
   return `SIP-${dateStr}-${sequence}`;
 };
@@ -93,22 +95,55 @@ export const createOrder = async (req: Request, res: Response): Promise<void> =>
 
     res.status(201).json(orderWithDetails);
   } catch (error) {
-    console.error('Create order error:', error);
-    res.status(500).json({ message: 'Sipariş oluşturulurken hata oluştu', error });
+    console.error('Create order error details:', JSON.stringify(error, null, 2));
+    res.status(500).json({ message: 'Sipariş oluşturulurken hata oluştu', error: (error as any).message });
   }
 };
 
 // GET ALL: Tüm siparişleri listele
 export const getAllOrders = async (req: Request, res: Response): Promise<void> => {
   try {
+    const { startDate, endDate, status, customerId, search } = req.query as any;
+
+    const whereClause: any = {};
+
+    // Date Filter
+    if (startDate && endDate) {
+      whereClause.created_at = {
+        [Op.between]: [new Date(startDate), new Date(endDate)]
+      };
+    } else if (startDate) {
+      whereClause.created_at = { [Op.gte]: new Date(startDate) };
+    }
+
+    // Status Filter
+    if (status) {
+      whereClause.status = status;
+    }
+
+    // Customer Filter
+    if (customerId) {
+      whereClause.customer_id = customerId;
+    }
+
+    // Search (Order Name or Number)
+    if (search) {
+      whereClause[Op.or] = [
+        { order_number: { [Op.iLike]: `%${search}%` } },
+        { order_name: { [Op.iLike]: `%${search}%` } }
+      ];
+    }
+
     const orders = await Order.findAll({
+      where: whereClause,
       include: [
         { model: Customer, attributes: ['id', 'name'] },
         { model: Department, attributes: ['id', 'name'] },
         { model: User, as: 'creator', attributes: ['id', 'username'] },
         {
           model: Job,
-          attributes: ['id', 'job_barcode', 'quantity_received', 'unit', 'status'],
+          as: 'jobs',
+          attributes: ['id', 'job_barcode', 'coating_id', 'quantity_received', 'unit', 'status'],
           include: [
             { model: Coating, attributes: ['id', 'name'] }
           ],
@@ -137,9 +172,11 @@ export const getOrderById = async (req: Request, res: Response): Promise<void> =
         { model: User, as: 'creator', attributes: ['id', 'username'] },
         {
           model: Job,
+          as: 'jobs',
           attributes: [
             'id',
             'job_barcode',
+            'coating_id',
             'quantity_received',
             'quantity_loss',
             'unit',
@@ -248,18 +285,18 @@ export const updateOrderStatus = async (orderId: number): Promise<void> => {
     const order = await Order.findByPk(orderId);
     if (!order) return;
 
-    // Eğer hiç job yoksa YENİ
-    if (jobs.length === 0) {
+    // Eğer hiç job yoksa veya tüm job'lar sadece 'GELDI' durumundaysa -> YENİ
+    if (jobs.length === 0 || jobs.every(job => job.status === 'GELDI')) {
       order.status = 'YENİ';
-    } 
-    // Tüm job'lar tamamlandıysa TAMAMLANDI
+    }
+    // Tüm job'lar tamamlandıysa veya sevk edildiyse -> TAMAMLANDI
     else if (jobs.every(job => job.status === 'TAMAMLANDI' || job.status === 'SEVK_EDILDI')) {
       order.status = 'TAMAMLANDI';
       if (!order.completed_at) {
         order.completed_at = new Date();
       }
     }
-    // En az bir job varsa DEVAM EDİYOR
+    // Karışık durumdaysa (bazıları tamamlandı, bazıları geldi vs.) -> DEVAM EDİYOR
     else {
       order.status = 'DEVAM_EDİYOR';
     }

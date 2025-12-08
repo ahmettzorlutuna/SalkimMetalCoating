@@ -16,4 +16,16 @@ router.get(
   jobController.getAllJobs
 );
 
+router.put(
+  '/:id',
+  [authMiddleware.checkToken],
+  jobController.updateJob
+);
+
+router.delete(
+  '/:id',
+  [authMiddleware.checkToken],
+  jobController.deleteJob
+);
+
 export default router;

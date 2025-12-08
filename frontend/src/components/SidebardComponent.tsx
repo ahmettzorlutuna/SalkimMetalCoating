@@ -1,6 +1,6 @@
 import React from "react";
 import { Nav } from "react-bootstrap";
-import { LinkContainer } from "react-router-bootstrap";
+import { NavLink } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 
 import {
@@ -16,64 +16,46 @@ import {
 
 function SidebarComponent() {
   const { user, logout } = useAuth();
-  
+
   return (
     <div className="sidebar">
       <h3 className="mb-4">Salkım Metal Kaplama</h3>
 
       <Nav className="flex-column">
-        <LinkContainer to="/dashboard">
-          <Nav.Link>
-            <HouseDoorFill className="me-2" /> Ana Panel
-          </Nav.Link>
-        </LinkContainer>
+        <NavLink to="/dashboard" className="nav-link">
+          <HouseDoorFill className="me-2" /> Ana Panel
+        </NavLink>
 
         <div className="sidebar-heading">İş Yönetimi</div>
-        <LinkContainer to="/jobs/new">
-          <Nav.Link>
-            <BoxSeam className="me-2" /> Yeni İş Girişi
-          </Nav.Link>
-        </LinkContainer>
-        <LinkContainer to="/jobs">
-          <Nav.Link>
-            <BoxSeam className="me-2" /> İş Listesi
-          </Nav.Link>
-        </LinkContainer>
+        <NavLink to="/orders" className="nav-link">
+          <BoxSeam className="me-2" /> Yeni İş Girişi
+        </NavLink>
+        <NavLink to="/jobs" className="nav-link">
+          <BoxSeam className="me-2" /> İş Listesi
+        </NavLink>
 
         <div className="sidebar-heading">Sevkiyat Yönetimi</div>
-        <LinkContainer to="/shipments/new">
-          <Nav.Link>
-            <Truck className="me-2" /> Yeni Sevkiyat
-          </Nav.Link>
-        </LinkContainer>
-        <LinkContainer to="/shipments">
-          <Nav.Link>
-            <Truck className="me-2" /> Sevkiyat Listesi
-          </Nav.Link>
-        </LinkContainer>
+        <NavLink to="/shipments/new" className="nav-link">
+          <Truck className="me-2" /> Yeni Sevkiyat
+        </NavLink>
+        <NavLink to="/shipments" className="nav-link">
+          <Truck className="me-2" /> Sevkiyat Listesi
+        </NavLink>
         {user?.role === "admin" && (
           <React.Fragment>
             <div className="sidebar-heading">🔧 Admin Panel</div>
-            <LinkContainer to="/customers">
-              <Nav.Link>
-                <PeopleFill className="me-2" /> Müşteriler
-              </Nav.Link>
-            </LinkContainer>
-            <LinkContainer to="/coatings">
-              <Nav.Link>
-                <Database className="me-2" /> Kaplama Türleri
-              </Nav.Link>
-            </LinkContainer>
-            <LinkContainer to="/users">
-              <Nav.Link>
-                <PersonPlusFill className="me-2" /> Kullanıcılar
-              </Nav.Link>
-            </LinkContainer>
-            <LinkContainer to="/departments">
-              <Nav.Link>
-                <Diagram3 className="me-2" /> Bölümler
-              </Nav.Link>
-            </LinkContainer>
+            <NavLink to="/customers" className="nav-link">
+              <PeopleFill className="me-2" /> Müşteriler
+            </NavLink>
+            <NavLink to="/coatings" className="nav-link">
+              <Database className="me-2" /> Kaplama Türleri
+            </NavLink>
+            <NavLink to="/users" className="nav-link">
+              <PersonPlusFill className="me-2" /> Kullanıcılar
+            </NavLink>
+            <NavLink to="/departments" className="nav-link">
+              <Diagram3 className="me-2" /> Bölümler
+            </NavLink>
           </React.Fragment>
         )}
 
